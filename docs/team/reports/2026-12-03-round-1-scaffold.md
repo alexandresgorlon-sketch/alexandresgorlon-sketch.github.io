@@ -30,7 +30,7 @@ Live: https://alexandresgorlon-sketch.github.io/
 | CR-8 CSP allows 5 unused Astro script hashes | LOW | debt ledger |
 | SEC-1 personal notes in public docs | MEDIUM | fixed before first push (docs/private/, history rebuilt) |
 | SEC-5 no clickjacking protection on Pages | LOW | deviation (impossible on Pages) |
-| SEC-6 repo hardening settings | LOW | waiting on Alexandre's OK |
+| SEC-6 repo hardening settings | LOW | fixed 2026-12-03 with owner OK (2 applied, 3 already GitHub defaults; verified) |
 | SEC-7 inner action pinned by tag | INFO | debt ledger |
 | SEC-8 no CI job timeouts | INFO | fixed (15 / 10 min) |
 

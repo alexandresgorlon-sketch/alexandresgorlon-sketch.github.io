@@ -18,9 +18,10 @@
 - **Translations need review:** all IT/PT/ES strings in `src/i18n/ui.ts` are machine-drafted by the lead; Alexandre
   or native speakers review before launch (hard rule 5).
 - Waiting on Alexandre: visual vision, professional email, content (see plan 1 → "Pending owner input").
-- Repo settings checklist (SEC-6) waiting on Alexandre's OK: `github-pages` environment limited to `main`, default
-  token read-only, fork-PR approval, secret scanning + push protection, private vulnerability reporting, ruleset on
-  `main` (no force-push/delete). Done already: Pages source = GitHub Actions, HTTPS enforced.
+- Repo hardening (SEC-6) done 2026-12-03 with Alexandre's OK, verified by API: deploys only from `main`, default
+  CI token read-only, secret scanning + push protection on, private vulnerability reporting on, ruleset
+  `protect-main` (no deletion, no force-push), fork PRs from first-time contributors need approval, Pages from
+  GitHub Actions with HTTPS enforced.
 - `gh pr merge` is blocked for the lead by the auto-mode classifier: Alexandre merges PRs in the GitHub UI.
 
 ## Next steps
