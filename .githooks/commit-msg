@@ -1,0 +1,3 @@
+#!/bin/sh
+# Conventional Commits lint (dependency-free). Enable once per clone: git config core.hooksPath .githooks
+exec node scripts/commit-msg-lint.mjs "$1"

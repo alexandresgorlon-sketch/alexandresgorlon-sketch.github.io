@@ -1,0 +1,3 @@
+#!/bin/sh
+# Hard-rule check before every commit.
+exec node scripts/check.mjs
