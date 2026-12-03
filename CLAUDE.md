@@ -1,6 +1,6 @@
 # Portfolio website — project rules
 
-> Status: **v0, approved by Alexandre on 2026-12-03.** Changes to this file need Alexandre's OK; propose exact lines.
+> Status: **v0, approved by Alexandre on 2026-12-03; commands table updated with approval the same day.** Changes to this file need Alexandre's OK; propose exact lines.
 
 Personal developer portfolio: software projects shown to recruiters and freelance clients, in English (default),
 Italian, Portuguese and Spanish. Static site, Astro + TypeScript, hosted on GitHub Pages from a **public** repo.
@@ -28,13 +28,13 @@ Italian, Portuguese and Spanish. Static site, Astro + TypeScript, hosted on GitH
 | What | Command | Status |
 |---|---|---|
 | Hard-rule check | `node scripts/check.mjs` (also the pre-commit hook) | 🟢 exists |
-| Script tests | `node --test scripts/*.test.mjs` | 🟢 8 tests |
+| Script tests | `npm test` | 🟢 16 tests |
 | Commit lint (hook) | `git config core.hooksPath .githooks` (once per clone) | 🟢 exists |
-| Dev server (owner's) | `npm run dev` → port **4321** — agents never touch it | 🔵 day 3 |
-| Full gate | `npm run gate` (check + `astro check` + build + link check) | 🔵 day 3 |
+| Dev server (owner's) | `npm run dev` → port **4321** — agents never touch it | 🟢 |
+| Full gate | `npm run gate` (rules + tests + astro check + build + check-dist; link check later) | 🟢 |
 
-Ports: owner **4321** · test-runner **4400** · reviewers **4500**. Agent servers listen on 127.0.0.1 only and are
-started/stopped by a launcher script with a pid file (day 3).
+Ports: owner **4321** · test-runner **4400** · reviewers **4500 + n**, one per agent (`scripts/serve.mjs`). Agent
+servers listen on 127.0.0.1 only and stop only the process they started.
 
 ## Where things are
 
