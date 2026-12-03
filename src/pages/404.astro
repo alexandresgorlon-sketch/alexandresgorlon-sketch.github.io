@@ -1,0 +1,20 @@
+---
+// GitHub Pages serves one 404.html for every locale, so it speaks all four languages.
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import Base from '../layouts/Base.astro';
+import { LOCALES, LOCALE_CODES } from '../i18n/locales';
+import { t } from '../i18n/ui';
+---
+
+<Base locale="en" title={t('en')('notFound.title')} alternates={false}>
+  {
+    LOCALE_CODES.map((code) => (
+      <section lang={LOCALES[code].lang}>
+        <h1>{t(code)('notFound.title')}</h1>
+        <p>
+          {t(code)('notFound.body')} <a href={getRelativeLocaleUrl(code)}>{LOCALES[code].name}</a>
+        </p>
+      </section>
+    ))
+  }
+</Base>

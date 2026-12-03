@@ -17,8 +17,9 @@ const isBinary = (f) => /\.(png|jpe?g|gif|webp|avif|ico|pdf|woff2?|ttf|otf|zip)$
 export const RULES = [
   {
     id: 'no-private-files',
-    what: 'secret or private files must not be committed (.env, keys, .team/)',
-    pathTest: (f) => /(^|\/)\.env(\.|$)(?!example$)/.test(f) || /\.(pem|key|p12|pfx)$/i.test(f) || /^\.team\//.test(f),
+    what: 'secret or private files must not be committed (.env, keys, .team/, docs/private/)',
+    pathTest: (f) => /(^|\/)\.env(\.|$)(?!example$)/.test(f) || /\.(pem|key|p12|pfx)$/i.test(f) ||
+      /^(\.team|docs\/private)\//.test(f),
   },
   {
     id: 'no-secret-strings',
@@ -73,8 +74,12 @@ export function checkFile(path, text) {
   return hits;
 }
 
-// Run only when executed directly (tests import RULES/checkFile).
-if (import.meta.url === `file://${process.argv[1].replace(/\\/g, '/').replace(/^(?=[A-Za-z]:)/, '/')}`) {
+// Run only when executed directly (tests import RULES/checkFile). Old Node lacks import.meta.main: fail loudly.
+if (import.meta.main === undefined) {
+  console.error('✗ this Node version lacks import.meta.main — need Node >= 22.18 (package.json engines)');
+  process.exit(1);
+}
+if (import.meta.main) {
   const hits = [];
   for (const f of files) {
     let text = null;

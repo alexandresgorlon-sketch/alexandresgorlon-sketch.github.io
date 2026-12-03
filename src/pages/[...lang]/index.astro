@@ -1,0 +1,21 @@
+---
+// One home page template for all four locales: "/" (en), "/it/", "/pt/", "/es/".
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import Base from '../../layouts/Base.astro';
+import { DEFAULT_LOCALE, LOCALE_CODES } from '../../i18n/locales';
+import { t } from '../../i18n/ui';
+
+export const getStaticPaths = (() =>
+  LOCALE_CODES.map((code) => ({
+    params: { lang: code === DEFAULT_LOCALE ? undefined : code },
+    props: { locale: code },
+  }))) satisfies GetStaticPaths;
+
+const { locale } = Astro.props as InferGetStaticPropsType<typeof getStaticPaths>;
+const tr = t(locale);
+---
+
+<Base locale={locale}>
+  <h1>{tr('home.heading')}</h1>
+  <p>{tr('home.body')}</p>
+</Base>

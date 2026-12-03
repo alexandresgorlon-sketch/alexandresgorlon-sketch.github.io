@@ -28,6 +28,7 @@ test('check: private files', () => {
   assert.deepEqual(rulesHit('.env.local', ''), ['no-private-files']);
   assert.deepEqual(rulesHit('.env.example', ''), []);
   assert.deepEqual(rulesHit('.team/board/brief.md', ''), ['no-private-files']);
+  assert.deepEqual(rulesHit('docs/private/owner-notes.md', ''), ['no-private-files']);
 });
 test('check: secrets, forms, third-party hosts, type escapes, focused tests, uploads', () => {
   assert.ok(rulesHit('README.md', `token gho_${'a'.repeat(36)}`).includes('no-secret-strings'));

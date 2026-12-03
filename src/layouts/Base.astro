@@ -1,0 +1,63 @@
+---
+import { getAbsoluteLocaleUrl } from 'astro:i18n';
+import LanguageSwitcher from '../components/LanguageSwitcher.astro';
+import { DEFAULT_LOCALE, LOCALES, LOCALE_CODES, pathWithoutLocale, type Locale } from '../i18n/locales';
+import { t } from '../i18n/ui';
+import '../styles/global.css';
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+  /** false for pages that have no language twins (e.g. 404): no canonical/hreflang. */
+  alternates?: boolean;
+}
+const { locale, title, description, alternates = true } = Astro.props;
+const tr = t(locale);
+const pageTitle = title ? `${title} · ${tr('site.title')}` : tr('site.title');
+const pageDescription = description ?? tr('site.description');
+const rest = pathWithoutLocale(Astro.url.pathname);
+const canonical = getAbsoluteLocaleUrl(locale, rest);
+---
+
+<!doctype html>
+<html lang={LOCALES[locale].lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {
+      alternates && (
+        <>
+          <link rel="canonical" href={canonical} />
+          {LOCALE_CODES.map((code) => (
+            <link rel="alternate" hreflang={LOCALES[code].lang} href={getAbsoluteLocaleUrl(code, rest)} />
+          ))}
+          <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl(DEFAULT_LOCALE, rest)} />
+          <meta property="og:url" content={canonical} />
+        </>
+      )
+    }
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:locale" content={LOCALES[locale].ogLocale} />
+    {
+      LOCALE_CODES.filter((code) => code !== locale).map((code) => (
+        <meta property="og:locale:alternate" content={LOCALES[code].ogLocale} />
+      ))
+    }
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{tr('skip.toContent')}</a>
+    <header class="site-header">
+      <LanguageSwitcher locale={locale} homeOnly={!alternates} />
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+  </body>
+</html>
