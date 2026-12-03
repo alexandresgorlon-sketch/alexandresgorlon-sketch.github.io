@@ -2,7 +2,9 @@
 
 ## Status (2026-12-03)
 
-- Round 1 (D3 scaffold) on branch `feat/scaffold`: Astro 7 site, en / it / pt (pt-BR) / es home + 4-language 404,
+- **Live** at https://alexandresgorlon-sketch.github.io/ since 2026-12-03 (PR #1 merged, deploy verified —
+  `docs/team/reports/2026-12-03-round-1-scaffold.md`).
+- Round 1 (D3 scaffold) merged: Astro 7 site, en / it / pt (pt-BR) / es home + 4-language 404,
   language switcher, SEO head, sitemap, CSP meta, zero JavaScript, theme follows the system. Visual design is
   deliberately neutral until Alexandre's vision arrives.
 - Gate: `npm run gate` = hard-rule check (7 rules) + 16 script tests + `astro check` + build + `check-dist`.
@@ -16,9 +18,10 @@
 - **Translations need review:** all IT/PT/ES strings in `src/i18n/ui.ts` are machine-drafted by the lead; Alexandre
   or native speakers review before launch (hard rule 5).
 - Waiting on Alexandre: visual vision, professional email, content (see plan 1 → "Pending owner input").
-- After the first push, apply and verify the repo settings checklist (SEC-6): Pages source = GitHub Actions,
-  `github-pages` environment limited to `main`, default token read-only, fork-PR approval, secret scanning + push
-  protection, private vulnerability reporting, ruleset on `main` (no force-push/delete).
+- Repo settings checklist (SEC-6) waiting on Alexandre's OK: `github-pages` environment limited to `main`, default
+  token read-only, fork-PR approval, secret scanning + push protection, private vulnerability reporting, ruleset on
+  `main` (no force-push/delete). Done already: Pages source = GitHub Actions, HTTPS enforced.
+- `gh pr merge` is blocked for the lead by the auto-mode classifier: Alexandre merges PRs in the GitHub UI.
 
 ## Next steps
 

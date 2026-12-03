@@ -5,11 +5,11 @@ Sources: study A "visitors and rules" (V-, R-, B- ids; kept private in git-ignor
 
 ## Backlog (ordered)
 
-1. **Scaffold by hand** (no `npm create astro`, T-3): `package.json`, `astro.config.mjs` (`site`, no `base`,
+1. ✅ (round 1) **Scaffold by hand** (no `npm create astro`, T-3): `package.json`, `astro.config.mjs` (`site`, no `base`,
    i18n `prefixDefaultLocale: false`, `security.csp: true`), `tsconfig` strict. Telemetry off locally and in CI (T-15).
-2. **Deploy workflow**: plain GitHub Actions (checkout, setup-node 24, `npm ci`, build, upload-pages-artifact v5,
+2. ✅ (round 1) **Deploy workflow**: plain GitHub Actions (checkout, setup-node 24, `npm ci`, build, upload-pages-artifact v5,
    deploy-pages v5), pinned by SHA, least-privilege permissions (T-23). Commit-lint script also run in CI (T-37).
-3. **Dependabot** for npm + github-actions, `commit-message.prefix: "chore(deps)"`, weekly, cooldown 7 days (T-39).
+3. ✅ (round 1) **Dependabot** for npm + github-actions, `commit-message.prefix: "chore(deps)"`, weekly, cooldown 7 days (T-39).
 4. **Base layout**: BaseHead (self-canonical, hreflang ×4 + x-default, OG per locale), language switcher with
    endonyms and same-page links (T-8, D-7), theme via `prefers-color-scheme` + `light-dark()` (D-3), reduced motion.
 5. **Projects collection** with a required schema: title, summary, problem, role, stack[], outcome, repo/demo
@@ -50,3 +50,7 @@ categories · LCP < 2.0 s mobile · CLS < 0.05.
 - 2026-12-02 — GitHub Pages can't set HTTP headers: CSP via `<meta>` only, and `frame-ancestors` / clickjacking
   protection is impossible there (R-22). Astro's `security.csp` doesn't run in dev and doesn't support Shiki.
 - 2026-12-02 — Astro 7 no longer auto-corrects invalid HTML, and Markdown uses the new Sätteri processor (T-6).
+- 2026-12-03 — A new `<user>.github.io` repo gets legacy Pages auto-enabled, publishing `main`'s Markdown → switch the
+  Pages source to GitHub Actions immediately after creating such a repo.
+- 2026-12-03 — `gh pr merge` is denied by the lead's auto-mode classifier → Alexandre merges in the GitHub UI.
+- 2026-12-03 — Git Bash rewrites `rev:path` args and `GIT_INDEX_FILE` paths → `MSYS_NO_PATHCONV=1` + `cygpath -w`.
