@@ -89,11 +89,21 @@ empty catch or stub · no assertion loosened · all 4 languages present · docs 
 | Check | Count | Since |
 |---|---|---|
 | `scripts/check.mjs` rules | 7 | 2026-12-02 |
-| `node --test scripts/*.test.mjs` tests | 8 | 2026-12-02 |
+| `npm test` (node --test scripts/*.test.mjs) tests | 16 | 2026-12-03 |
+| `astro check` errors / warnings | 0 / 0 | 2026-12-03 |
+| pages built | 5 | 2026-12-03 |
+| `check-dist` problems | 0 | 2026-12-03 |
 
 ## Gate before "done"
 
-`npm run gate` (from day 3) + build preview on port 4400 + manual pass in all 4 languages, light and dark, mobile width.
+`npm run gate` + the build served on the agent's own port + manual pass in all 4 languages, light and dark,
+mobile width. JS budget: ≤ 30 KB gzipped per page (Alexandre, 2026-12-03), enforced by `check-dist`.
+
+## Isolated servers
+
+`node scripts/serve.mjs start <port>` serves a snapshot of `dist/` on 127.0.0.1; `stop <port>` kills only the server it
+started (verified by a token). Ports: owner **4321** (refused) · test-runner **4400** · reviewers **4500 + n** (one
+port per agent, never shared).
 
 ## CI budget
 

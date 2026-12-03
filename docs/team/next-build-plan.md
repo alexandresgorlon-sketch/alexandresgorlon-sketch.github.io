@@ -25,14 +25,16 @@ Sources: study A "visitors and rules" (V-, R-, B- ids; kept private in git-ignor
 
 ## Budgets (proposal, D-1, study B §4.8)
 
-Home < 500 KB transfer · JS < 5 KB · CSS < 30 KB gz · cover images < 100 KB · Lighthouse ≥ 95 in all four
+Home < 500 KB transfer · JS ≤ 30 KB gzipped per page (owner, 2026-12-03; enforced by check-dist) · CSS < 30 KB gz · cover images < 100 KB · Lighthouse ≥ 95 in all four
 categories · LCP < 2.0 s mobile · CLS < 0.05.
 
 ## Debt ledger (`shortcut:` comments)
 
 | Where | Shortcut | Why | Pay back when |
 |---|---|---|---|
-| — | — | — | — |
+| `astro.config.mjs` CSP | `script-src` keeps 5 hashes of Astro runtime scripts though pages ship none (CR-8) | Astro adds them by default | when the first script lands: re-check, tighten |
+| `ci.yml` | `upload-pages-artifact` calls an inner action by tag, not SHA (SEC-7) | GitHub-owned, outside our control | Dependabot bump of the action |
+| CSP `<meta>` | placed after favicon/canonical links by Astro (SEC-5) | Astro injects it | if Astro allows ordering |
 
 ## Dead ends and corrections
 
